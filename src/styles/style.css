@@ -1336,3 +1336,9 @@ html.lenis body {
   .ig-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .about-hero .shade { background: linear-gradient(to top, rgba(10,10,10,.95) 8%, rgba(10,10,10,.6) 45%, rgba(10,10,10,.1) 80%); }
 }
+
+/* ---------- Fly-through photo sizes ---------- */
+.fly-img { width: var(--w); height: var(--h); }
+@media (max-width: 700px) {
+  .fly-img { width: calc(var(--w) * .6); height: calc(var(--h) * .6); }
+}

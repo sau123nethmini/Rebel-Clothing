@@ -1302,3 +1302,24 @@ html.lenis body {
   .logo img { height: 58px; }
   .menu-toggle { font-size: 18px; line-height: 1; }
 }
+
+/* ---------- Product page extras ---------- */
+.card__row span:last-child { white-space: nowrap; flex-shrink: 0; }
+@media (min-width: 701px) { .rw-line { top: 268px; } }
+.card__img--cutout { background: linear-gradient(180deg, #4b5058 0%, #7d828a 55%, #b8bbc0 100%); }
+.card__img--cutout img { object-fit: contain; padding: 6% 0 4%; }
+.rw-frame > img, .lk-frame > img { animation: lookIn .45s ease both; }
+.lk-items { animation: panelIn .35s ease both; }
+@keyframes lookIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes panelIn { from { opacity: 0; transform: translateX(16px); } to { opacity: 1; transform: none; } }
+.lk-picked button { background: none; border: 0; border-bottom: 1px solid #0A0A0A; padding: 0; font: inherit; font-weight: 700; color: #0A0A0A; cursor: pointer; }
+.rw-info .btn { width: 100%; margin-top: 18px; }
+.rw-stage :focus-visible, .rw-panel :focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+.preview { white-space: pre-line; overflow-wrap: anywhere; }
+@media (max-width: 900px) {
+  .product { gap: 32px; }
+  .related h2 { font-size: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rw-frame > img, .lk-frame > img, .lk-items { animation: none; }
+}

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Link, NavLink } from 'react-router-dom'
+import { Link, NavLink, useLocation } from 'react-router-dom'
 import { whatsappLink } from '../data/config'
 
 const LINKS = [
@@ -12,6 +12,7 @@ const LINKS = [
 export default function Header() {
   const [open, setOpen] = useState(false)
   const close = () => setOpen(false)
+  const onProduct = useLocation().pathname.startsWith('/product/')
 
   return (
     <header className="header">
@@ -32,7 +33,13 @@ export default function Header() {
 
       <nav id="main-nav" className={open ? 'nav open' : 'nav'}>
         {LINKS.map((link) => (
-          <NavLink key={link.to} to={link.to} end={link.to === '/'} onClick={close}>
+          <NavLink
+            key={link.to}
+            to={link.to}
+            end={link.to === '/'}
+            className={({ isActive }) => (isActive || (onProduct && link.to === '/shop') ? 'active' : '')}
+            onClick={close}
+          >
             {link.label}
           </NavLink>
         ))}

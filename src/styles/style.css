@@ -84,7 +84,7 @@ h1, h2, h3 { font-family: var(--head); font-weight: 400; margin: 0; line-height:
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding: 20px var(--pad);
+  padding: 10px var(--pad);
   background: rgba(10, 10, 10, 0.92);
   backdrop-filter: blur(8px);
   border-bottom: 1px solid #222;
@@ -706,7 +706,7 @@ h1, h2, h3 { font-family: var(--head); font-weight: 400; margin: 0; line-height:
    HERO – dark Greek x modern hip-hop
    chrome type, orbiting 3D words, metal rings, dust
    ========================================================== */
-.logo img { height: 44px; width: auto; display: block; }
+.logo img { height: 68px; width: auto; display: block; }
 
 .hx {
   position: relative; height: calc(100vh - 85px); min-height: 680px; max-height: 960px; overflow: hidden;
@@ -1295,4 +1295,10 @@ html.lenis body {
   transition-property: overflow;
   transition-duration: 1ms;
   transition-behavior: allow-discrete;
+}
+
+/* ---------- Header: phones ---------- */
+@media (max-width: 900px) {
+  .logo img { height: 58px; }
+  .menu-toggle { font-size: 18px; line-height: 1; }
 }

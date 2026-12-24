@@ -709,7 +709,7 @@ h1, h2, h3 { font-family: var(--head); font-weight: 400; margin: 0; line-height:
 .logo img { height: 68px; width: auto; display: block; }
 
 .hx {
-  position: relative; height: calc(100vh - 85px); min-height: 680px; max-height: 960px; overflow: hidden;
+  position: relative; height: calc(100vh - 89px); min-height: 680px; max-height: 960px; overflow: hidden;
   background: radial-gradient(ellipse 70% 60% at 50% 42%, #2b2b2b 0%, #121212 45%, #050505 100%);
   isolation: isolate;
 }
@@ -1336,3 +1336,16 @@ html.lenis body {
   .ig-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .about-hero .shade { background: linear-gradient(to top, rgba(10,10,10,.95) 8%, rgba(10,10,10,.6) 45%, rgba(10,10,10,.1) 80%); }
 }
+
+/* ---------- Fly-through photo sizes ---------- */
+.fly-img { width: var(--w); height: var(--h); }
+@media (max-width: 700px) {
+  .fly-img { width: calc(var(--w) * .6); height: calc(var(--h) * .6); }
+}
+
+/* ---------- Drop countdown and Home product cards ---------- */
+.countdown strong { font-variant-numeric: tabular-nums; }
+.countdown--text strong { font-size: clamp(40px, 4.5vw, 56px); line-height: 1; margin-bottom: 10px; }
+.sizes-mini button { min-width: 40px; min-height: 40px; background: none; border: 1px solid #444; color: var(--ash); font-size: 12px; cursor: pointer; }
+.sizes-mini button:hover { border-color: var(--bone); color: var(--bone); }
+.sizes-mini button[aria-pressed="true"] { background: var(--bone); border-color: var(--bone); color: var(--black); font-weight: 700; }

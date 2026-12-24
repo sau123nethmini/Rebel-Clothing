@@ -1,16 +1,77 @@
-# React + Vite
+# Rebel Clothing Website
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Built with **React + Vite** by **Clover Studio**.
 
-Currently, two official plugins are available:
+## Step 1: Install these
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+| Program | Link |
+|---|---|
+| Node.js (LTS version) | https://nodejs.org |
+| VS Code | https://code.visualstudio.com |
+| GitHub Desktop | https://desktop.github.com |
 
-## React Compiler
+## Step 2: Clone with GitHub Desktop
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+1. Accept the GitHub invite in your email.
+2. Open **GitHub Desktop** and sign in.
+3. Click **File → Clone repository**.
+4. Choose **Rebel-Clothing**, choose a folder, and click **Clone**.
+5. Click **Current branch** at the top and choose **dev**.
+6. Click **Current branch → New branch**, type your name, and create it from **dev**. Always work in your own branch.
+7. Click **Repository → Open in Visual Studio Code**.
 
-## Expanding the ESLint configuration
+## Step 3: Type these in the terminal
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+In VS Code, click **Terminal → New Terminal**. Type these one by one.
+
+Check Node.js is installed. It should show **v22.13 or newer**:
+
+```bash
+node -v
+```
+
+Install everything the project needs (React, Vite, React Router and Lenis). It can take a few minutes, and yellow warnings are okay:
+
+```bash
+npm install
+```
+
+Run the website:
+
+```bash
+npm run dev
+```
+
+Hold **Ctrl** and click the link it shows: http://localhost:5173
+
+To stop it, press **Ctrl + C** in the terminal.
+
+## Next time
+
+Open the project in VS Code and type only this:
+
+```bash
+npm run dev
+```
+
+If the site shows an error after you get new work from the team, type `npm install` once, then `npm run dev` again.
+
+---
+
+## 9. What is left to do
+
+**Building**
+
+- [ ] Opening loader animation
+- [ ] Client's changes to the Home page hero
+- [ ] Test on real phones, including an iPhone
+- [ ] Hosting, domain and sitemap
+
+**Waiting for the client**
+
+- [ ] WhatsApp number (order buttons don't work without it)
+- [ ] Real product list with prices, sizes and colours
+- [ ] Real product and model photos. **The photos now are only samples and must be replaced before the site goes live.**
+- [ ] Size chart measurements
+- [ ] Brand story, fabric details and delivery info
+- [ ] Next drop date

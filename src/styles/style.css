@@ -709,7 +709,7 @@ h1, h2, h3 { font-family: var(--head); font-weight: 400; margin: 0; line-height:
 .logo img { height: 68px; width: auto; display: block; }
 
 .hx {
-  position: relative; height: calc(100vh - 85px); min-height: 680px; max-height: 960px; overflow: hidden;
+  position: relative; height: calc(100vh - 89px); min-height: 680px; max-height: 960px; overflow: hidden;
   background: radial-gradient(ellipse 70% 60% at 50% 42%, #2b2b2b 0%, #121212 45%, #050505 100%);
   isolation: isolate;
 }

@@ -1,10 +1,10 @@
+import Hero from '../sections/Hero'
+
+// The Home page is made of sections, from top to bottom
 export default function Home() {
   return (
-    <section className="page-head">
-      <div>
-        <p className="label">Fashion for the fearless</p>
-        <h1>REBEL</h1>
-      </div>
-    </section>
+    <>
+      <Hero />
+    </>
   )
 }

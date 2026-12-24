@@ -1349,3 +1349,9 @@ html.lenis body {
 .sizes-mini button { min-width: 40px; min-height: 40px; background: none; border: 1px solid #444; color: var(--ash); font-size: 12px; cursor: pointer; }
 .sizes-mini button:hover { border-color: var(--bone); color: var(--bone); }
 .sizes-mini button[aria-pressed="true"] { background: var(--bone); border-color: var(--bone); color: var(--black); font-weight: 700; }
+
+/* ---------- Shop the look and hoodie page fixes ---------- */
+/* the arrow bar must not cover the pins behind it */
+.focused .lk-nav { pointer-events: none; }
+.focused .lk-nav .lk-arrow { pointer-events: auto; }
+@media (min-width: 701px) { .lk-head p { max-width: 250px; } }

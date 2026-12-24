@@ -23,7 +23,8 @@ const clamp = (value, min, max) => Math.max(min, Math.min(max, value))
 const mix = (a, b, amount) => a + (b - a) * amount
 const pad = (n) => String(n).padStart(2, '0')
 
-// 3D ring of photos: spins by itself, faster when you scroll. Drag, use the arrows or tap a photo
+// 3D ring of photos: spins by itself, faster when you scroll. Drag it any way,
+// use the arrows or tap a photo
 export default function Lookbook() {
   const sceneRef = useRef(null)
   const labelRef = useRef(null)
@@ -38,8 +39,9 @@ export default function Lookbook() {
 
     let frame = 0, last = 0, time = 0, radius = 0
     let angle = 0, speed = 0, target = null, front = -1
-    let dragging = false, hovering = false, lastX = 0, moved = 0
-    let mouseX = 0, mouseY = 0, tiltX = -12, tiltZ = 0
+    let dragging = false, hovering = false, lastX = 0, lastY = 0, moved = 0
+    let mouseX = 0, mouseY = 0, tiltX = -5, tiltZ = 0
+    let lift = 0, liftTarget = 0 // how far the ring is pulled up or down, -1 to 1
     let intro = 0, lastScroll = window.scrollY, scrollSpin = 0
 
     const layout = () => {
@@ -47,7 +49,8 @@ export default function Lookbook() {
     }
 
     const draw = () => {
-      ring.style.transform = `translateZ(${-radius}px) rotateX(${tiltX}deg) rotateZ(${tiltZ}deg) rotateY(${angle}deg) scale(${0.7 + 0.3 * intro})`
+      const float = reduceMotion ? 0 : Math.sin(time * 0.9) * 12 // slow floating up and down
+      ring.style.transform = `translateY(${lift * (lift > 0 ? 4 : 40) + float}px) translateZ(${-radius}px) rotateX(${tiltX}deg) rotateZ(${tiltZ}deg) rotateY(${angle}deg) scale(${0.7 + 0.3 * intro})`
       let closest = 0, closestAngle = 999
       cards.forEach((card, i) => {
         const turned = (((i * STEP + angle) % 360) + 360) % 360
@@ -79,8 +82,11 @@ export default function Lookbook() {
       scrollSpin = mix(scrollSpin, clamp(scrolled * 0.35, -12, 12), 0.15)
       intro = mix(intro, 1, 0.06)
 
-      tiltX = reduceMotion ? -12 : mix(tiltX, -22 + passed * 20 - mouseY * 10, 0.08)
-      tiltZ = reduceMotion ? 0 : mix(tiltZ, (passed - 0.5) * -8 + mouseX * 6, 0.08)
+      // Flat ring, seen from slightly above. Dragging up or down tips it
+      if (!dragging) liftTarget = mix(liftTarget, 0, 0.03)
+      lift = mix(lift, liftTarget, 0.12)
+      tiltX = mix(tiltX, (reduceMotion ? -5 : -7 + passed * 4 - mouseY * 3) - lift * (lift > 0 ? 9 : 14), 0.08)
+      tiltZ = reduceMotion ? 0 : mix(tiltZ, (passed - 0.5) * -3 + mouseX * 2, 0.08)
 
       if (target !== null) {
         angle += (target - angle) * Math.min(1, dt * 7)
@@ -111,6 +117,7 @@ export default function Lookbook() {
       speed = 0
       moved = 0
       lastX = e.clientX
+      lastY = e.clientY
       scene.classList.add('dragging')
       scene.setPointerCapture(e.pointerId)
     }
@@ -120,8 +127,11 @@ export default function Lookbook() {
       mouseY = (e.clientY - box.top) / box.height - 0.5
       if (!dragging) return
       const dx = e.clientX - lastX
+      const dy = e.clientY - lastY
       lastX = e.clientX
-      moved += Math.abs(dx)
+      lastY = e.clientY
+      moved += Math.abs(dx) + Math.abs(dy)
+      liftTarget = clamp(liftTarget + dy / 160, -1, 1)
       speed = dx * 0.28
       angle += speed
     }

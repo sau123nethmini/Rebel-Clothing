@@ -1377,3 +1377,6 @@ html.lenis body {
   .mv-shade { background: linear-gradient(to top, #08090d 30%, transparent 60%); }
 }
 @media (min-width: 901px) and (max-width: 1200px) { .mv-bg { object-position: 66% 50%; } #made .st-p { max-width: 260px; } }
+
+/* Lookbook ring: look at it more from the front, not from above */
+.ring-scene { perspective-origin: 50% 42%; }

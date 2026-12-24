@@ -1342,3 +1342,10 @@ html.lenis body {
 @media (max-width: 700px) {
   .fly-img { width: calc(var(--w) * .6); height: calc(var(--h) * .6); }
 }
+
+/* ---------- Drop countdown and Home product cards ---------- */
+.countdown strong { font-variant-numeric: tabular-nums; }
+.countdown--text strong { font-size: clamp(40px, 4.5vw, 56px); line-height: 1; margin-bottom: 10px; }
+.sizes-mini button { min-width: 40px; min-height: 40px; background: none; border: 1px solid #444; color: var(--ash); font-size: 12px; cursor: pointer; }
+.sizes-mini button:hover { border-color: var(--bone); color: var(--bone); }
+.sizes-mini button[aria-pressed="true"] { background: var(--bone); border-color: var(--bone); color: var(--black); font-weight: 700; }

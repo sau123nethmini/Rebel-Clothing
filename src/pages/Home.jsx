@@ -1,6 +1,8 @@
 import Hero from '../sections/Hero'
 import FlyThrough from '../sections/FlyThrough'
 import Marquee from '../sections/Marquee'
+import Drop from '../sections/Drop'
+import Featured from '../sections/Featured'
 
 // The Home page is made of sections, from top to bottom
 export default function Home() {
@@ -9,6 +11,8 @@ export default function Home() {
       <Hero />
       <FlyThrough />
       <Marquee />
+      <Drop />
+      <Featured />
     </>
   )
 }

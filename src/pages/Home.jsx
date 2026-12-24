@@ -6,6 +6,9 @@ import Featured from '../sections/Featured'
 import ShopTheLook from '../sections/ShopTheLook'
 import MadeStory from '../sections/MadeStory'
 import Lookbook from '../sections/Lookbook'
+import Stories from '../sections/Stories'
+import Manifesto from '../sections/Manifesto'
+import OrderCta from '../sections/OrderCta'
 
 // The Home page is made of sections, from top to bottom
 export default function Home() {
@@ -19,6 +22,9 @@ export default function Home() {
       <ShopTheLook />
       <MadeStory />
       <Lookbook />
+      <Stories />
+      <Manifesto />
+      <OrderCta />
     </>
   )
 }

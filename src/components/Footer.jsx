@@ -1,4 +1,5 @@
 import { useLocation } from 'react-router-dom'
+import FooterWord from './FooterWord'
 import { INSTAGRAM_URL, TIKTOK_URL, whatsappLink } from '../data/config'
 
 export default function Footer() {
@@ -14,7 +15,7 @@ export default function Footer() {
         </div>
         <span>© 2027 Rebel Clothing · Sri Lanka</span>
       </div>
-      {isHome && <div className="footer__word" aria-hidden="true">REBEL</div>}
+      {isHome && <FooterWord />}
     </footer>
   )
 }

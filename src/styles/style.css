@@ -1380,3 +1380,17 @@ html.lenis body {
 
 /* Lookbook ring: look at it more from the front, not from above */
 .ring-scene { perspective-origin: 50% 42%; }
+
+/* ---------- Stories, manifesto and order section ---------- */
+.tabs button[aria-pressed="true"] { color: var(--bone); border-color: var(--red); }
+.tabs button:hover { color: var(--bone); }
+.tabs button { color: #6b6b6b; }
+.spot h2.label { font-family: var(--body); font-weight: 400; line-height: 1.5; }
+.spot-txt { min-height: 130px; }
+.spot-in { animation: spotIn .5s ease both; }
+@keyframes spotIn { from { opacity: 0; } to { opacity: 1; } }
+.spot-stage { touch-action: pan-y; }
+.spot-stage img { pointer-events: none; }
+@media (max-width: 900px) { .spot-stage { width: 100%; } }
+@media (max-width: 700px) { .cta h2 { font-size: min(10.6vw, 64px); white-space: nowrap; } }
+@media (prefers-reduced-motion: reduce) { .spot-in { animation: none; } }

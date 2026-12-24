@@ -1323,3 +1323,16 @@ html.lenis body {
 @media (prefers-reduced-motion: reduce) {
   .rw-frame > img, .lk-frame > img, .lk-items { animation: none; }
 }
+
+/* ---------- Size guide and About extras ---------- */
+.measure-svg { display: block; width: 100%; height: auto; background: var(--dark); border: 1px solid var(--line); padding: 16px; }
+.measure-svg__text text { font: 700 13px var(--body); letter-spacing: 1.5px; fill: var(--bone); }
+.about-hero .shade { position: absolute; z-index: 1; }
+.ig-grid a { display: block; overflow: hidden; }
+.ig-grid img { transition: transform .5s; }
+.ig-grid a:hover img { transform: scale(1.05); }
+@media (max-width: 700px) {
+  .size-table th, .size-table td { padding-left: 12px; padding-right: 12px; }
+  .ig-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .about-hero .shade { background: linear-gradient(to top, rgba(10,10,10,.95) 8%, rgba(10,10,10,.6) 45%, rgba(10,10,10,.1) 80%); }
+}
